@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<meta name="design_doc_mode" content="canvas">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; background: #dfe3ea; -webkit-font-smoothing: antialiased; }
+  a { color: #5b9bff; text-decoration: none; }
+  a:hover { opacity: .85; }
+  .phone { width: 380px; height: 812px; border-radius: 44px; padding: 10px; background: #030814; box-shadow: 0 30px 70px -30px rgba(0,45,110,.6); }
+  .pscreen { width: 100%; height: 100%; border-radius: 35px; overflow: hidden; display: flex; flex-direction: column; background: #071426; }
+  .status { height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px 0 28px; color: #eef4ff; }
+  .status .r { display: flex; gap: 6px; font-size: 13px; }
+  .qa { flex: 1; border: 1px solid #1c3454; background: #0d1f38; border-radius: 16px; padding: 13px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .qa span { font-size: 11px; font-weight: 600; color: #c3d4ee; }
+  .bnav { flex-shrink: 0; background: #071426; border-top: 1px solid #14263f; padding: 10px 20px 22px; display: flex; justify-content: space-between; }
+  .bnav > span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .bnav small { font-size: 9.5px; font-weight: 500; }
+  .badge-link { color: #5b9bff; font-weight: 700; }
+</style>
+</helmet>
+
+<div style="padding: 56px; display: flex; flex-direction: column; gap: 22px;">
+  <div style="font-size: 15px; color: #3b4657; max-width: 860px; line-height: 1.6;">
+    <b>Afterglow</b> — the chosen direction, built out for desktop and mobile. <a href="#1a" class="badge-link">1a</a> Desktop home · <a href="#2a" class="badge-link">2a</a> Mobile (Home, Watch, Groups) · <a href="#2b" class="badge-link">2b</a> Member screens (Events, Give, Player, Me) · <a href="#3a" class="badge-link">3a</a> Staff admin. Deep royal-blue neon-dark, Space Grotesk, lime live-accent.
+  </div>
+
+  <!-- ============================== 1a — DESKTOP ============================== -->
+  <section id="1a" style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; background: #004a94; color: #fff; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px;">1a</span>
+      <span style="font-size: 15px; font-weight: 700; color: #1a1a1a;">Desktop · web app</span>
+      <span style="font-size: 13px; color: #6f6d67;">Left rail shell · home / dashboard</span>
+    </div>
+
+    <div style="width: 1280px; height: 830px; background: #071426; border-radius: 20px; overflow: hidden; display: flex; box-shadow: 0 34px 80px -32px rgba(0,45,110,.6); border: 1px solid #14263f;">
+      <!-- sidebar -->
+      <aside style="width: 244px; flex-shrink: 0; background: #050f1e; border-right: 1px solid #12233b; display: flex; flex-direction: column; padding: 20px 14px;">
+        <div style="display: flex; align-items: center; gap: 11px; padding: 4px 8px 20px;">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 0 20px -4px rgba(59,130,246,.7);"><i class="ph-fill ph-church"></i></span>
+          <div><div style="font-size: 17px; font-weight: 700; color: #eef4ff;">Grace</div><div style="font-size: 11.5px; color: #5f7799;">Fellowship</div></div>
+        </div>
+        <nav style="display: flex; flex-direction: column; gap: 3px;">
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(135deg,#004a94,#2a6fd6); box-shadow: 0 8px 20px -8px rgba(0,74,148,.9);"><i class="ph-fill ph-house" style="font-size: 19px;"></i>Home</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-play-circle" style="font-size: 19px;"></i>Watch</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-users-three" style="font-size: 19px;"></i>Groups</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-calendar-star" style="font-size: 19px;"></i>Events</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-hand-heart" style="font-size: 19px;"></i>Give</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-book-bookmark" style="font-size: 19px;"></i>Bible</span>
+        </nav>
+        <div style="margin-top: 22px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; color: #43597a; padding: 0 13px 8px;">STAFF</div>
+        <nav style="display: flex; flex-direction: column; gap: 3px;">
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-squares-four" style="font-size: 19px;"></i>Admin</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-chart-line-up" style="font-size: 19px;"></i>Insights</span>
+        </nav>
+        <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 13px; padding: 11px;">
+          <span style="width: 36px; height: 36px; border-radius: 999px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">JD</span>
+          <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 700; color: #eef4ff;">Juan Dela Cruz</div><div style="font-size: 11px; color: #5f7799;">Member</div></div>
+          <i class="ph ph-gear" style="color: #43597a;"></i>
+        </div>
+      </aside>
+
+      <!-- main -->
+      <div style="flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column;">
+        <header style="height: 66px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #12233b;">
+          <div style="display: flex; align-items: center; gap: 10px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 11px; padding: 9px 14px; width: 320px;"><i class="ph ph-magnifying-glass" style="color: #5f7799;"></i><span style="font-size: 13.5px; color: #5f7799;">Search sermons, groups, events…</span></div>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="position: relative; width: 40px; height: 40px; border-radius: 11px; background: #0d1f38; border: 1px solid #1c3454; display: flex; align-items: center; justify-content: center; color: #93a6c4;"><i class="ph ph-bell" style="font-size: 18px;"></i><span style="position: absolute; top: 9px; right: 10px; width: 7px; height: 7px; border-radius: 999px; background: #b8ff4c;"></span></span>
+            <button style="display: flex; align-items: center; gap: 7px; background: linear-gradient(135deg,#004a94,#3b82f6); border: none; border-radius: 11px; padding: 10px 17px; font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 0 8px 20px -8px rgba(0,74,148,.9);"><i class="ph-fill ph-hand-heart"></i>Give</button>
+          </div>
+        </header>
+
+        <div style="flex: 1; overflow: hidden; padding: 26px 28px;">
+          <div style="display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; height: 100%;">
+            <!-- left column -->
+            <div style="display: flex; flex-direction: column; gap: 20px; min-height: 0;">
+              <!-- hero -->
+              <div style="position: relative; overflow: hidden; border-radius: 22px; padding: 30px; background: linear-gradient(120deg,#004a94 0%,#0060c4 50%,#2a8fe6 100%);">
+                <div style="position: absolute; inset: 0; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.28), transparent 45%);"></div>
+                <div style="position: relative; color: #fff;">
+                  <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 9px; height: 9px; border-radius: 999px; background: #b8ff4c; box-shadow: 0 0 12px #b8ff4c;"></span><span style="font-size: 12px; font-weight: 700; letter-spacing: .08em;">LIVE WEDNESDAY · 7:00 PM</span></div>
+                  <div style="font-size: 44px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin-top: 16px;">Elevate Night</div>
+                  <div style="font-size: 15px; opacity: .92; margin-top: 10px; max-width: 440px;">Worship, the Word, and your people — our midweek youth gathering. Bring a friend.</div>
+                  <div style="display: flex; gap: 10px; margin-top: 22px;">
+                    <button style="background: #071426; color: #fff; border: none; border-radius: 11px; padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;"><i class="ph-fill ph-bell-ringing"></i>Set reminder</button>
+                    <button style="background: rgba(255,255,255,.16); color: #fff; border: none; border-radius: 11px; padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer;">Details</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- quick actions row -->
+              <div style="display: grid; grid-template-columns: repeat(4,1fr); gap: 14px;">
+                <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #12335c; color: #4cc9ff; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-hand-heart"></i></span><span style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Give</span></div>
+                <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #12335c; color: #5b9bff; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-users-three"></i></span><span style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Groups</span></div>
+                <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #1f331a; color: #b8ff4c; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-calendar-star"></i></span><span style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Events</span></div>
+                <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #12335c; color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-chats-circle"></i></span><span style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Connect</span></div>
+              </div>
+
+              <!-- keep watching -->
+              <div style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;"><span style="font-size: 18px; font-weight: 700; color: #eef4ff;">Keep watching</span><span style="font-size: 13px; font-weight: 600; color: #5b9bff;">All sermons</span></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1;">
+                  <div style="position: relative; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg,#122a49,#1e4677); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <span style="position: absolute; top: 12px; right: 12px; font-size: 10.5px; font-weight: 700; color: #071426; background: #b8ff4c; padding: 3px 9px; border-radius: 999px;">EP · 04</span>
+                    <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 21px;"><i class="ph-fill ph-play"></i></span>
+                    <div style="position: relative;"><div style="font-size: 15px; font-weight: 700; color: #fff;">Identity: Who You Really Are</div><div style="font-size: 12px; color: #a9c2e6;">Series · Unshakeable</div></div>
+                  </div>
+                  <div style="position: relative; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg,#0f2340,#163257); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end;">
+                    <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,.12); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 21px;"><i class="ph-fill ph-play"></i></span>
+                    <div style="position: relative;"><div style="font-size: 15px; font-weight: 700; color: #fff;">The Weight of Grace</div><div style="font-size: 12px; color: #a9c2e6;">Ptr. Mike Santos · 38 min</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- right column -->
+            <div style="display: flex; flex-direction: column; gap: 20px; min-height: 0;">
+              <!-- your groups -->
+              <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 18px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><span style="font-size: 16px; font-weight: 700; color: #eef4ff;">Your group</span><span style="font-size: 11.5px; font-weight: 700; color: #b8ff4c; background: #1f331a; border-radius: 999px; padding: 3px 10px;">Meets tonight</span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><span style="width: 44px; height: 44px; border-radius: 12px; background: #12335c; color: #5b9bff; display: flex; align-items: center; justify-content: center; font-size: 21px;"><i class="ph-fill ph-music-notes"></i></span><div style="flex: 1;"><div style="font-size: 14.5px; font-weight: 700; color: #eef4ff;">Worship Team</div><div style="font-size: 12.5px; color: #93a6c4;">Saturday · 7:00 PM · Room 3</div></div></div>
+                <button style="width: 100%; margin-top: 14px; background: #12335c; border: none; border-radius: 11px; padding: 10px; font-size: 13px; font-weight: 700; color: #bcd8ff; cursor: pointer;">Open group chat</button>
+              </div>
+
+              <!-- giving -->
+              <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 18px;">
+                <div style="font-size: 16px; font-weight: 700; color: #eef4ff; margin-bottom: 4px;">Building fund</div>
+                <div style="font-size: 12.5px; color: #93a6c4; margin-bottom: 14px;">Together so far this year</div>
+                <div style="display: flex; align-items: baseline; gap: 8px;"><span style="font-size: 28px; font-weight: 700; color: #eef4ff;">₱312k</span><span style="font-size: 12.5px; color: #93a6c4;">of ₱500k goal</span></div>
+                <div style="height: 9px; background: #0a1a30; border-radius: 999px; margin-top: 12px; overflow: hidden;"><span style="display: block; width: 62%; height: 100%; background: linear-gradient(90deg,#004a94,#4cc9ff);"></span></div>
+                <button style="width: 100%; margin-top: 16px; background: linear-gradient(135deg,#004a94,#3b82f6); border: none; border-radius: 11px; padding: 11px; font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer;">Give now</button>
+              </div>
+
+              <!-- upcoming -->
+              <div style="flex: 1; min-height: 0; background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 18px; display: flex; flex-direction: column;">
+                <div style="font-size: 16px; font-weight: 700; color: #eef4ff; margin-bottom: 12px;">Upcoming</div>
+                <div style="display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #14263f;"><div style="width: 44px; text-align: center; flex-shrink: 0;"><div style="font-size: 18px; font-weight: 700; color: #5b9bff; line-height: 1;">14</div><div style="font-size: 10px; color: #93a6c4; text-transform: uppercase;">Jul</div></div><div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Baptism Sunday</div><div style="font-size: 11.5px; color: #93a6c4;">Main Hall · 9:00 AM</div></div></div>
+                <div style="display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid #14263f;"><div style="width: 44px; text-align: center; flex-shrink: 0;"><div style="font-size: 18px; font-weight: 700; color: #5b9bff; line-height: 1;">18</div><div style="font-size: 10px; color: #93a6c4; text-transform: uppercase;">Jul</div></div><div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Youth Camp Sign-up</div><div style="font-size: 11.5px; color: #93a6c4;">Deadline · online</div></div></div>
+                <div style="display: flex; gap: 12px; align-items: center; padding: 9px 0;"><div style="width: 44px; text-align: center; flex-shrink: 0;"><div style="font-size: 18px; font-weight: 700; color: #5b9bff; line-height: 1;">21</div><div style="font-size: 10px; color: #93a6c4; text-transform: uppercase;">Jul</div></div><div style="flex: 1;"><div style="font-size: 13.5px; font-weight: 700; color: #eef4ff;">Serve Day</div><div style="font-size: 11.5px; color: #93a6c4;">Community outreach</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 2a — MOBILE SET ============================== -->
+  <section id="2a" style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; background: #004a94; color: #fff; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px;">2a</span>
+      <span style="font-size: 15px; font-weight: 700; color: #1a1a1a;">Mobile</span>
+      <span style="font-size: 13px; color: #6f6d67;">Home · Watch · Groups</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+
+      <!-- HOME -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Home</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 4px 20px 16px;">
+                <div><div style="font-size: 12px; font-weight: 600; color: #5b9bff; letter-spacing: .06em; text-transform: uppercase;">Grace · Youth</div><div style="font-size: 25px; font-weight: 700; color: #eef4ff; letter-spacing: -.02em;">Good evening, Juan</div></div>
+                <span style="width: 44px; height: 44px; border-radius: 999px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">JD</span>
+              </div>
+              <div style="flex: 1; overflow: hidden; padding: 0 16px;">
+                <div style="position: relative; overflow: hidden; border-radius: 24px; padding: 20px; background: linear-gradient(145deg,#004a94 0%,#0060c4 48%,#2a8fe6 100%);">
+                  <div style="position: absolute; inset: 0; background: radial-gradient(circle at 80% 10%, rgba(255,255,255,.28), transparent 45%);"></div>
+                  <div style="position: relative; color: #fff;">
+                    <div style="display: flex; align-items: center; gap: 7px;"><span style="width: 8px; height: 8px; border-radius: 999px; background: #b8ff4c; box-shadow: 0 0 10px #b8ff4c;"></span><span style="font-size: 11.5px; font-weight: 700; letter-spacing: .08em;">LIVE WEDNESDAY · 7PM</span></div>
+                    <div style="font-size: 29px; font-weight: 700; letter-spacing: -.02em; line-height: 1.06; margin-top: 12px;">Elevate<br>Night</div>
+                    <div style="font-size: 13px; opacity: .92; margin-top: 7px;">Worship · Word · your people.</div>
+                    <button style="margin-top: 16px; background: #071426; color: #fff; border: none; border-radius: 999px; padding: 11px 20px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;"><i class="ph-fill ph-bell-ringing"></i>Set reminder</button>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 9px; margin-top: 16px;">
+                  <div class="qa"><i class="ph-fill ph-hand-heart" style="color: #4cc9ff; font-size: 22px;"></i><span>Give</span></div>
+                  <div class="qa"><i class="ph-fill ph-users-three" style="color: #5b9bff; font-size: 22px;"></i><span>Groups</span></div>
+                  <div class="qa"><i class="ph-fill ph-calendar-star" style="color: #b8ff4c; font-size: 22px;"></i><span>Events</span></div>
+                  <div class="qa"><i class="ph-fill ph-chats-circle" style="color: #38bdf8; font-size: 22px;"></i><span>Connect</span></div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 10px;"><span style="font-size: 17px; font-weight: 700; color: #eef4ff;">Keep watching</span><span style="font-size: 12.5px; font-weight: 600; color: #5b9bff;">All</span></div>
+                <div style="position: relative; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg,#122a49,#1e4677); height: 128px; display: flex; align-items: flex-end; padding: 14px;">
+                  <div style="position: absolute; top: 12px; right: 12px; font-size: 10.5px; font-weight: 700; color: #071426; background: #b8ff4c; padding: 3px 9px; border-radius: 999px;">EP · 04</div>
+                  <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); width: 46px; height: 46px; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px;"><i class="ph-fill ph-play"></i></span>
+                  <div><div style="font-size: 14.5px; font-weight: 700; color: #fff;">Identity: Who You Really Are</div><div style="font-size: 12px; color: #a9c2e6;">Series · Unshakeable</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="bnav">
+              <span style="color: #5b9bff;"><i class="ph-fill ph-house" style="font-size: 23px;"></i><small style="font-weight: 700;">Home</small></span>
+              <span style="color: #435a78;"><i class="ph ph-play-circle" style="font-size: 23px;"></i><small>Watch</small></span>
+              <span style="color: #435a78;"><i class="ph ph-users-three" style="font-size: 23px;"></i><small>Groups</small></span>
+              <span style="color: #435a78;"><i class="ph ph-user" style="font-size: 23px;"></i><small>Me</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WATCH -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Watch</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex-shrink: 0; padding: 4px 20px 14px;"><div style="font-size: 25px; font-weight: 700; color: #eef4ff; letter-spacing: -.02em;">Watch</div></div>
+              <div style="flex-shrink: 0; display: flex; gap: 7px; padding: 0 16px 14px; overflow: hidden;">
+                <span style="font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg,#004a94,#2a6fd6); border-radius: 999px; padding: 7px 14px; white-space: nowrap;">Latest</span>
+                <span style="font-size: 12px; font-weight: 500; color: #93a6c4; background: #0d1f38; border: 1px solid #1c3454; border-radius: 999px; padding: 7px 14px; white-space: nowrap;">Series</span>
+                <span style="font-size: 12px; font-weight: 500; color: #93a6c4; background: #0d1f38; border: 1px solid #1c3454; border-radius: 999px; padding: 7px 14px; white-space: nowrap;">Worship</span>
+                <span style="font-size: 12px; font-weight: 500; color: #93a6c4; background: #0d1f38; border: 1px solid #1c3454; border-radius: 999px; padding: 7px 14px; white-space: nowrap;">Saved</span>
+              </div>
+              <div style="flex: 1; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 14px;">
+                <div style="position: relative; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg,#004a94,#2a8fe6); height: 176px; display: flex; align-items: flex-end; padding: 16px;">
+                  <div style="position: absolute; top: 14px; left: 14px; font-size: 10.5px; font-weight: 700; color: #071426; background: #b8ff4c; padding: 3px 10px; border-radius: 999px;">NEW</div>
+                  <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); width: 54px; height: 54px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 24px;"><i class="ph-fill ph-play"></i></span>
+                  <div style="position: relative; color: #fff;"><div style="font-size: 17px; font-weight: 700;">The Weight of Grace</div><div style="font-size: 12.5px; opacity: .9;">Ptr. Mike Santos · 38 min</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 13px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 11px;"><span style="width: 74px; height: 54px; border-radius: 11px; background: linear-gradient(135deg,#122a49,#1e4677); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;"><i class="ph-fill ph-play"></i></span><div style="flex: 1; min-width: 0;"><div style="font-size: 14px; font-weight: 700; color: #eef4ff;">Identity: Who You Are</div><div style="font-size: 12px; color: #93a6c4;">Unshakeable · EP 04</div></div></div>
+                <div style="display: flex; align-items: center; gap: 13px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 11px;"><span style="width: 74px; height: 54px; border-radius: 11px; background: linear-gradient(135deg,#0f2340,#163257); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;"><i class="ph-fill ph-play"></i></span><div style="flex: 1; min-width: 0;"><div style="font-size: 14px; font-weight: 700; color: #eef4ff;">Rooted &amp; Ready</div><div style="font-size: 12px; color: #93a6c4;">Unshakeable · EP 03</div></div></div>
+                <div style="display: flex; align-items: center; gap: 13px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 11px;"><span style="width: 74px; height: 54px; border-radius: 11px; background: linear-gradient(135deg,#0f2340,#163257); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;"><i class="ph-fill ph-play"></i></span><div style="flex: 1; min-width: 0;"><div style="font-size: 14px; font-weight: 700; color: #eef4ff;">Louder Than Fear</div><div style="font-size: 12px; color: #93a6c4;">Worship Night · live</div></div></div>
+              </div>
+            </div>
+            <div class="bnav">
+              <span style="color: #435a78;"><i class="ph ph-house" style="font-size: 23px;"></i><small>Home</small></span>
+              <span style="color: #5b9bff;"><i class="ph-fill ph-play-circle" style="font-size: 23px;"></i><small style="font-weight: 700;">Watch</small></span>
+              <span style="color: #435a78;"><i class="ph ph-users-three" style="font-size: 23px;"></i><small>Groups</small></span>
+              <span style="color: #435a78;"><i class="ph ph-user" style="font-size: 23px;"></i><small>Me</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GROUPS -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Groups</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 4px 20px 14px;"><div style="font-size: 25px; font-weight: 700; color: #eef4ff; letter-spacing: -.02em;">Groups</div><span style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-bold ph-plus"></i></span></div>
+              <div style="flex: 1; overflow: hidden; padding: 0 16px;">
+                <div style="font-size: 12.5px; font-weight: 700; color: #93a6c4; letter-spacing: .04em; text-transform: uppercase; margin: 4px 2px 10px;">Your groups</div>
+                <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 15px;">
+                  <div style="display: flex; align-items: center; gap: 12px;"><span style="width: 46px; height: 46px; border-radius: 13px; background: #12335c; color: #5b9bff; display: flex; align-items: center; justify-content: center; font-size: 22px;"><i class="ph-fill ph-music-notes"></i></span><div style="flex: 1;"><div style="font-size: 15px; font-weight: 700; color: #eef4ff;">Worship Team</div><div style="font-size: 12px; color: #93a6c4;">Saturday · 7:00 PM · Room 3</div></div><span style="font-size: 10.5px; font-weight: 700; color: #b8ff4c; background: #1f331a; border-radius: 999px; padding: 3px 9px;">Tonight</span></div>
+                  <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px;"><div style="display: flex;"><span style="width: 26px; height: 26px; border-radius: 999px; background: #3b82f6; border: 2px solid #0d1f38;"></span><span style="width: 26px; height: 26px; border-radius: 999px; background: #4cc9ff; border: 2px solid #0d1f38; margin-left: -8px;"></span><span style="width: 26px; height: 26px; border-radius: 999px; background: #b8ff4c; border: 2px solid #0d1f38; margin-left: -8px;"></span></div><span style="font-size: 12px; color: #93a6c4;">+9 members</span><button style="margin-left: auto; background: #12335c; border: none; border-radius: 9px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: #bcd8ff;">Open</button></div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin: 20px 2px 10px;"><span style="font-size: 12.5px; font-weight: 700; color: #93a6c4; letter-spacing: .04em; text-transform: uppercase;">Find your circle</span></div>
+                <div style="display: flex; flex-direction: column; gap: 11px;">
+                  <div style="display: flex; align-items: center; gap: 12px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 15px; padding: 13px;"><span style="width: 42px; height: 42px; border-radius: 12px; background: #1f331a; color: #b8ff4c; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-basketball"></i></span><div style="flex: 1;"><div style="font-size: 14px; font-weight: 700; color: #eef4ff;">Young Adults</div><div style="font-size: 12px; color: #93a6c4;">Fridays · Café · 18 members</div></div><i class="ph ph-arrow-right" style="color: #5b9bff;"></i></div>
+                  <div style="display: flex; align-items: center; gap: 12px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 15px; padding: 13px;"><span style="width: 42px; height: 42px; border-radius: 12px; background: #12335c; color: #4cc9ff; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-book-open"></i></span><div style="flex: 1;"><div style="font-size: 14px; font-weight: 700; color: #eef4ff;">Bible Study 101</div><div style="font-size: 12px; color: #93a6c4;">Tuesdays · Room 2 · 12 members</div></div><i class="ph ph-arrow-right" style="color: #5b9bff;"></i></div>
+                  <div style="display: flex; align-items: center; gap: 12px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 15px; padding: 13px;"><span style="width: 42px; height: 42px; border-radius: 12px; background: #12335c; color: #5b9bff; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class="ph-fill ph-hands-praying"></i></span><div style="flex: 1;"><div style="font-size: 14px; font-weight: 700; color: #eef4ff;">Prayer Warriors</div><div style="font-size: 12px; color: #93a6c4;">Sundays · Chapel · 24 members</div></div><i class="ph ph-arrow-right" style="color: #5b9bff;"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="bnav">
+              <span style="color: #435a78;"><i class="ph ph-house" style="font-size: 23px;"></i><small>Home</small></span>
+              <span style="color: #435a78;"><i class="ph ph-play-circle" style="font-size: 23px;"></i><small>Watch</small></span>
+              <span style="color: #5b9bff;"><i class="ph-fill ph-users-three" style="font-size: 23px;"></i><small style="font-weight: 700;">Groups</small></span>
+              <span style="color: #435a78;"><i class="ph ph-user" style="font-size: 23px;"></i><small>Me</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== 2b — MEMBER SCREENS ============================== -->
+  <section id="2b" style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; background: #004a94; color: #fff; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px;">2b</span>
+      <span style="font-size: 15px; font-weight: 700; color: #1a1a1a;">Member screens</span>
+      <span style="font-size: 13px; color: #6f6d67;">Events · Giving · Sermon player · Me</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+
+      <!-- EVENTS -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Events &amp; sign-up</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex-shrink: 0; padding: 4px 20px 14px;"><div style="font-size: 25px; font-weight: 700; color: #eef4ff; letter-spacing: -.02em;">Events</div></div>
+              <div style="flex-shrink: 0; display: flex; gap: 7px; padding: 0 16px 14px;">
+                <span style="font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg,#004a94,#2a6fd6); border-radius: 999px; padding: 7px 14px;">Upcoming</span>
+                <span style="font-size: 12px; font-weight: 500; color: #93a6c4; background: #0d1f38; border: 1px solid #1c3454; border-radius: 999px; padding: 7px 14px;">Registered</span>
+                <span style="font-size: 12px; font-weight: 500; color: #93a6c4; background: #0d1f38; border: 1px solid #1c3454; border-radius: 999px; padding: 7px 14px;">Past</span>
+              </div>
+              <div style="flex: 1; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 13px;">
+                <div style="position: relative; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg,#004a94,#2a8fe6); padding: 16px; color: #fff;">
+                  <div style="position: absolute; inset: 0; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 45%);"></div>
+                  <div style="position: relative;"><span style="font-size: 10.5px; font-weight: 700; letter-spacing: .06em; background: rgba(255,255,255,.22); padding: 3px 10px; border-radius: 999px;">FEATURED</span><div style="font-size: 20px; font-weight: 700; margin-top: 12px;">Youth Summer Camp</div><div style="font-size: 12.5px; opacity: .92; margin-top: 5px; display: flex; align-items: center; gap: 6px;"><i class="ph-fill ph-calendar-blank"></i>Aug 8–10 · Baguio Retreat</div><div style="display: flex; align-items: center; gap: 10px; margin-top: 14px;"><button style="background: #b8ff4c; color: #071426; border: none; border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 700;">Sign up</button><span style="font-size: 12px; opacity: .9;">32 going · 8 spots left</span></div></div>
+                </div>
+                <div style="display: flex; gap: 13px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 13px;"><div style="width: 50px; text-align: center; flex-shrink: 0; border-right: 1px solid #1c3454; padding-right: 8px;"><div style="font-size: 22px; font-weight: 700; color: #5b9bff; line-height: 1;">14</div><div style="font-size: 10px; color: #93a6c4; text-transform: uppercase;">Jul</div></div><div style="flex: 1;"><div style="font-size: 14.5px; font-weight: 700; color: #eef4ff;">Baptism Sunday</div><div style="font-size: 12px; color: #93a6c4; margin-top: 2px;">Main Hall · 9:00 AM</div></div><i class="ph ph-arrow-right" style="color: #5b9bff; align-self: center;"></i></div>
+                <div style="display: flex; gap: 13px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 13px;"><div style="width: 50px; text-align: center; flex-shrink: 0; border-right: 1px solid #1c3454; padding-right: 8px;"><div style="font-size: 22px; font-weight: 700; color: #5b9bff; line-height: 1;">21</div><div style="font-size: 10px; color: #93a6c4; text-transform: uppercase;">Jul</div></div><div style="flex: 1;"><div style="font-size: 14.5px; font-weight: 700; color: #eef4ff;">Serve Day</div><div style="font-size: 12px; color: #93a6c4; margin-top: 2px;">Community outreach · 8:00 AM</div></div><i class="ph ph-arrow-right" style="color: #5b9bff; align-self: center;"></i></div>
+                <div style="display: flex; gap: 13px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 13px;"><div style="width: 50px; text-align: center; flex-shrink: 0; border-right: 1px solid #1c3454; padding-right: 8px;"><div style="font-size: 22px; font-weight: 700; color: #5b9bff; line-height: 1;">27</div><div style="font-size: 10px; color: #93a6c4; text-transform: uppercase;">Jul</div></div><div style="flex: 1;"><div style="font-size: 14.5px; font-weight: 700; color: #eef4ff;">Marriage Enrichment</div><div style="font-size: 12px; color: #93a6c4; margin-top: 2px;">Room 5 · 6:00 PM</div></div><i class="ph ph-arrow-right" style="color: #5b9bff; align-self: center;"></i></div>
+              </div>
+            </div>
+            <div class="bnav">
+              <span style="color: #435a78;"><i class="ph ph-house" style="font-size: 23px;"></i><small>Home</small></span>
+              <span style="color: #435a78;"><i class="ph ph-play-circle" style="font-size: 23px;"></i><small>Watch</small></span>
+              <span style="color: #435a78;"><i class="ph ph-users-three" style="font-size: 23px;"></i><small>Groups</small></span>
+              <span style="color: #435a78;"><i class="ph ph-user" style="font-size: 23px;"></i><small>Me</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GIVING -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Give</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 4px 20px 16px;"><i class="ph ph-caret-left" style="color: #93a6c4; font-size: 22px;"></i><div style="font-size: 22px; font-weight: 700; color: #eef4ff; letter-spacing: -.02em;">Give</div></div>
+              <div style="flex: 1; overflow: hidden; padding: 0 16px;">
+                <div style="font-size: 12.5px; font-weight: 600; color: #93a6c4; margin: 2px 2px 10px;">Choose a fund</div>
+                <div style="display: flex; gap: 9px;">
+                  <div style="flex: 1; background: linear-gradient(135deg,#004a94,#2a6fd6); border-radius: 14px; padding: 13px; color: #fff;"><i class="ph-fill ph-hand-heart" style="font-size: 20px;"></i><div style="font-size: 13px; font-weight: 700; margin-top: 8px;">Tithe</div></div>
+                  <div style="flex: 1; background: #0d1f38; border: 1px solid #1c3454; border-radius: 14px; padding: 13px; color: #c3d4ee;"><i class="ph-fill ph-buildings" style="font-size: 20px; color: #5b9bff;"></i><div style="font-size: 13px; font-weight: 700; margin-top: 8px;">Building</div></div>
+                  <div style="flex: 1; background: #0d1f38; border: 1px solid #1c3454; border-radius: 14px; padding: 13px; color: #c3d4ee;"><i class="ph-fill ph-globe-hemisphere-east" style="font-size: 20px; color: #4cc9ff;"></i><div style="font-size: 13px; font-weight: 700; margin-top: 8px;">Missions</div></div>
+                </div>
+                <div style="font-size: 12.5px; font-weight: 600; color: #93a6c4; margin: 20px 2px 10px;">Amount</div>
+                <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 18px; text-align: center;"><div style="font-size: 40px; font-weight: 700; color: #eef4ff;">₱1,000</div></div>
+                <div style="display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 12px;">
+                  <span style="text-align: center; background: #0d1f38; border: 1px solid #1c3454; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; color: #c3d4ee;">₱500</span>
+                  <span style="text-align: center; background: #12335c; border: 1px solid #2a6fd6; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; color: #fff;">₱1k</span>
+                  <span style="text-align: center; background: #0d1f38; border: 1px solid #1c3454; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; color: #c3d4ee;">₱2.5k</span>
+                  <span style="text-align: center; background: #0d1f38; border: 1px solid #1c3454; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; color: #c3d4ee;">₱5k</span>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; background: #0d1f38; border: 1px solid #1c3454; border-radius: 12px; padding: 13px 15px; margin-top: 16px;"><span style="font-size: 13px; color: #c3d4ee; display: flex; align-items: center; gap: 9px;"><i class="ph-fill ph-repeat" style="color: #5b9bff;"></i>Make it monthly</span><span style="width: 42px; height: 25px; border-radius: 999px; background: #12335c; position: relative;"><span style="position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 999px; background: #5f7799;"></span></span></div>
+              </div>
+              <div style="flex-shrink: 0; padding: 14px 16px 26px;"><button style="width: 100%; background: linear-gradient(135deg,#004a94,#3b82f6); border: none; border-radius: 14px; padding: 15px; font-size: 15px; font-weight: 700; color: #fff; box-shadow: 0 10px 24px -8px rgba(0,74,148,.9);">Give ₱1,000</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON PLAYER -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Sermon player</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 4px 20px 12px;"><i class="ph ph-caret-down" style="color: #93a6c4; font-size: 22px;"></i><span style="font-size: 12px; font-weight: 700; color: #93a6c4; letter-spacing: .06em; text-transform: uppercase;">Now playing</span><i class="ph ph-dots-three" style="color: #93a6c4; font-size: 22px;"></i></div>
+              <div style="flex: 1; overflow: hidden; padding: 0 20px; display: flex; flex-direction: column;">
+                <div style="position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(150deg,#004a94,#0060c4 55%,#2a8fe6); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; margin-top: 6px;">
+                  <div style="position: absolute; inset: 0; background: radial-gradient(circle at 70% 25%, rgba(255,255,255,.26), transparent 50%);"></div>
+                  <span style="position: relative; width: 72px; height: 72px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 34px;"><i class="ph-fill ph-play"></i></span>
+                </div>
+                <div style="margin-top: 22px;"><div style="font-size: 12px; font-weight: 700; color: #b8ff4c; letter-spacing: .06em; text-transform: uppercase;">Unshakeable · EP 04</div><div style="font-size: 22px; font-weight: 700; color: #eef4ff; margin-top: 6px; line-height: 1.15;">Identity: Who You Really Are</div><div style="font-size: 13px; color: #93a6c4; margin-top: 4px;">Ptr. Mike Santos</div></div>
+                <div style="margin-top: 20px;"><div style="height: 5px; background: #12263f; border-radius: 999px; overflow: hidden;"><span style="display: block; width: 38%; height: 100%; background: linear-gradient(90deg,#004a94,#4cc9ff);"></span></div><div style="display: flex; justify-content: space-between; margin-top: 7px; font-size: 11px; color: #93a6c4;"><span>14:26</span><span>38:00</span></div></div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 18px;">
+                  <i class="ph-fill ph-shuffle" style="color: #5f7799; font-size: 20px;"></i>
+                  <i class="ph-fill ph-skip-back" style="color: #eef4ff; font-size: 26px;"></i>
+                  <span style="width: 62px; height: 62px; border-radius: 999px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 10px 24px -8px rgba(0,74,148,.9);"><i class="ph-fill ph-pause"></i></span>
+                  <i class="ph-fill ph-skip-forward" style="color: #eef4ff; font-size: 26px;"></i>
+                  <i class="ph-fill ph-bookmark-simple" style="color: #5f7799; font-size: 20px;"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ME / PROFILE -->
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 12.5px; font-weight: 700; color: #6f6d67;">Me</span>
+        <div class="phone">
+          <div class="pscreen">
+            <div class="status"><span style="font-weight: 700; font-size: 14px;">9:41</span><span class="r"><i class="ph-fill ph-cell-signal-full"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-full"></i></span></div>
+            <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+              <div style="flex: 1; overflow: hidden; padding: 4px 16px 0;">
+                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 0 20px;">
+                  <span style="width: 82px; height: 82px; border-radius: 999px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 30px; box-shadow: 0 0 30px -6px rgba(59,130,246,.8);">JD</span>
+                  <div style="font-size: 21px; font-weight: 700; color: #eef4ff; margin-top: 12px;">Juan Dela Cruz</div>
+                  <div style="font-size: 12.5px; color: #93a6c4; margin-top: 2px;">Member since 2024 · Worship Team</div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                  <div style="flex: 1; background: #0d1f38; border: 1px solid #1c3454; border-radius: 15px; padding: 14px; text-align: center;"><div style="font-size: 22px; font-weight: 700; color: #b8ff4c;">28</div><div style="font-size: 11px; color: #93a6c4;">Check-ins</div></div>
+                  <div style="flex: 1; background: #0d1f38; border: 1px solid #1c3454; border-radius: 15px; padding: 14px; text-align: center;"><div style="font-size: 22px; font-weight: 700; color: #5b9bff;">3</div><div style="font-size: 11px; color: #93a6c4;">Groups</div></div>
+                  <div style="flex: 1; background: #0d1f38; border: 1px solid #1c3454; border-radius: 15px; padding: 14px; text-align: center;"><div style="font-size: 22px; font-weight: 700; color: #4cc9ff;">₱12k</div><div style="font-size: 11px; color: #93a6c4;">Given '26</div></div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px; margin-top: 18px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; overflow: hidden;">
+                  <span style="display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-bottom: 1px solid #14263f; font-size: 14px; color: #eef4ff;"><i class="ph ph-user-circle" style="color: #5b9bff; font-size: 20px;"></i>Edit profile<i class="ph ph-caret-right" style="margin-left: auto; color: #43597a;"></i></span>
+                  <span style="display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-bottom: 1px solid #14263f; font-size: 14px; color: #eef4ff;"><i class="ph ph-hand-heart" style="color: #4cc9ff; font-size: 20px;"></i>Giving history<i class="ph ph-caret-right" style="margin-left: auto; color: #43597a;"></i></span>
+                  <span style="display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-bottom: 1px solid #14263f; font-size: 14px; color: #eef4ff;"><i class="ph ph-bell" style="color: #b8ff4c; font-size: 20px;"></i>Notifications<i class="ph ph-caret-right" style="margin-left: auto; color: #43597a;"></i></span>
+                  <span style="display: flex; align-items: center; gap: 13px; padding: 14px 15px; font-size: 14px; color: #eef4ff;"><i class="ph ph-gear" style="color: #5f7799; font-size: 20px;"></i>Settings<i class="ph ph-caret-right" style="margin-left: auto; color: #43597a;"></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="bnav">
+              <span style="color: #435a78;"><i class="ph ph-house" style="font-size: 23px;"></i><small>Home</small></span>
+              <span style="color: #435a78;"><i class="ph ph-play-circle" style="font-size: 23px;"></i><small>Watch</small></span>
+              <span style="color: #435a78;"><i class="ph ph-users-three" style="font-size: 23px;"></i><small>Groups</small></span>
+              <span style="color: #5b9bff;"><i class="ph-fill ph-user" style="font-size: 23px;"></i><small style="font-weight: 700;">Me</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== 3a — STAFF / ADMIN (desktop) ============================== -->
+  <section id="3a" style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: baseline; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; background: #004a94; color: #fff; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px;">3a</span>
+      <span style="font-size: 15px; font-weight: 700; color: #1a1a1a;">Staff · Admin dashboard</span>
+      <span style="font-size: 13px; color: #6f6d67;">Attendance · giving · groups · content</span>
+    </div>
+
+    <div style="width: 1280px; height: 830px; background: #071426; border-radius: 20px; overflow: hidden; display: flex; box-shadow: 0 34px 80px -32px rgba(0,45,110,.6); border: 1px solid #14263f;">
+      <aside style="width: 244px; flex-shrink: 0; background: #050f1e; border-right: 1px solid #12233b; display: flex; flex-direction: column; padding: 20px 14px;">
+        <div style="display: flex; align-items: center; gap: 11px; padding: 4px 8px 20px;">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 0 20px -4px rgba(59,130,246,.7);"><i class="ph-fill ph-church"></i></span>
+          <div><div style="font-size: 17px; font-weight: 700; color: #eef4ff;">Grace</div><div style="font-size: 11.5px; color: #5f7799;">Admin</div></div>
+        </div>
+        <nav style="display: flex; flex-direction: column; gap: 3px;">
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-house" style="font-size: 19px;"></i>Home</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-play-circle" style="font-size: 19px;"></i>Watch</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-users-three" style="font-size: 19px;"></i>Groups</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-calendar-star" style="font-size: 19px;"></i>Events</span>
+        </nav>
+        <div style="margin-top: 22px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; color: #43597a; padding: 0 13px 8px;">STAFF</div>
+        <nav style="display: flex; flex-direction: column; gap: 3px;">
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(135deg,#004a94,#2a6fd6); box-shadow: 0 8px 20px -8px rgba(0,74,148,.9);"><i class="ph-fill ph-squares-four" style="font-size: 19px;"></i>Admin</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-chart-line-up" style="font-size: 19px;"></i>Insights</span>
+          <span style="display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 11px; font-size: 14px; color: #93a6c4;"><i class="ph ph-broadcast" style="font-size: 19px;"></i>Content</span>
+        </nav>
+        <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 13px; padding: 11px;">
+          <span style="width: 36px; height: 36px; border-radius: 999px; background: linear-gradient(135deg,#004a94,#3b82f6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">SC</span>
+          <div style="flex: 1; min-width: 0;"><div style="font-size: 13px; font-weight: 700; color: #eef4ff;">Sam Cruz</div><div style="font-size: 11px; color: #5f7799;">Church admin</div></div>
+          <i class="ph ph-gear" style="color: #43597a;"></i>
+        </div>
+      </aside>
+
+      <div style="flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column;">
+        <header style="height: 66px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 1px solid #12233b;">
+          <div><div style="font-size: 17px; font-weight: 700; color: #eef4ff;">Admin overview</div><div style="font-size: 12px; color: #5f7799;">Sunday, Jul 12 · Grace Fellowship</div></div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="display: flex; gap: 2px; background: #0d1f38; border: 1px solid #1c3454; border-radius: 10px; padding: 3px;"><span style="padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; color: #fff; background: #12335c;">Week</span><span style="padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 500; color: #93a6c4;">Month</span><span style="padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 500; color: #93a6c4;">Year</span></div>
+            <button style="display: flex; align-items: center; gap: 7px; background: linear-gradient(135deg,#004a94,#3b82f6); border: none; border-radius: 11px; padding: 10px 17px; font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer;"><i class="ph-bold ph-plus"></i>New post</button>
+          </div>
+        </header>
+
+        <div style="flex: 1; overflow: hidden; padding: 24px 28px;">
+          <!-- KPI row -->
+          <div style="display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 20px;">
+            <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 18px;"><div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 12.5px; color: #93a6c4;">Weekend attendance</span><i class="ph-fill ph-users" style="color: #5b9bff;"></i></div><div style="font-size: 30px; font-weight: 700; color: #eef4ff; margin-top: 8px;">842</div><div style="font-size: 11.5px; color: #b8ff4c; margin-top: 2px;">▲ 6.4% vs last week</div></div>
+            <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 18px;"><div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 12.5px; color: #93a6c4;">Giving this week</span><i class="ph-fill ph-hand-heart" style="color: #4cc9ff;"></i></div><div style="font-size: 30px; font-weight: 700; color: #eef4ff; margin-top: 8px;">₱214k</div><div style="font-size: 11.5px; color: #b8ff4c; margin-top: 2px;">▲ 3.1% vs last week</div></div>
+            <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 18px;"><div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 12.5px; color: #93a6c4;">Active groups</span><i class="ph-fill ph-users-three" style="color: #5b9bff;"></i></div><div style="font-size: 30px; font-weight: 700; color: #eef4ff; margin-top: 8px;">37</div><div style="font-size: 11.5px; color: #93a6c4; margin-top: 2px;">4 meeting today</div></div>
+            <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 16px; padding: 18px;"><div style="display: flex; align-items: center; justify-content: space-between;"><span style="font-size: 12.5px; color: #93a6c4;">New this month</span><i class="ph-fill ph-user-plus" style="color: #b8ff4c;"></i></div><div style="font-size: 30px; font-weight: 700; color: #eef4ff; margin-top: 8px;">23</div><div style="font-size: 11.5px; color: #93a6c4; margin-top: 2px;">first-time guests</div></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px;">
+            <!-- attendance chart -->
+            <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;"><div><div style="font-size: 15.5px; font-weight: 700; color: #eef4ff;">Attendance &amp; giving</div><div style="font-size: 12px; color: #5f7799;">Last 8 weeks</div></div><div style="display: flex; gap: 14px;"><span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #93a6c4;"><span style="width: 11px; height: 3px; background: #4cc9ff; border-radius: 2px;"></span>Attendance</span><span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #93a6c4;"><span style="width: 11px; height: 3px; background: #b8ff4c; border-radius: 2px;"></span>Giving</span></div></div>
+              <div style="display: flex; align-items: flex-end; gap: 12px; height: 190px;">
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 62%; background: #1e5aa8; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 54%; background: #2a5a2a; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W1</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 68%; background: #1e5aa8; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 60%; background: #2a5a2a; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W2</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 58%; background: #1e5aa8; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 52%; background: #2a5a2a; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W3</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 74%; background: #4cc9ff; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 66%; background: #b8ff4c; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W4</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 70%; background: #1e5aa8; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 62%; background: #2a5a2a; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W5</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 80%; background: #1e5aa8; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 72%; background: #2a5a2a; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W6</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 76%; background: #1e5aa8; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 70%; background: #2a5a2a; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W7</span></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;"><div style="display: flex; align-items: flex-end; gap: 3px; height: 170px;"><span style="width: 12px; height: 88%; background: #4cc9ff; border-radius: 3px 3px 0 0;"></span><span style="width: 12px; height: 78%; background: #b8ff4c; border-radius: 3px 3px 0 0;"></span></div><span style="font-size: 10px; color: #5f7799;">W8</span></div>
+              </div>
+            </div>
+
+            <!-- approvals / tasks -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 18px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><span style="font-size: 15.5px; font-weight: 700; color: #eef4ff;">Needs approval</span><span style="font-size: 11px; font-weight: 700; color: #071426; background: #b8ff4c; border-radius: 999px; padding: 2px 9px;">3</span></div>
+                <div style="display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid #14263f;"><span style="width: 34px; height: 34px; border-radius: 9px; background: #12335c; color: #5b9bff; display: flex; align-items: center; justify-content: center;"><i class="ph-fill ph-calendar-star"></i></span><div style="flex: 1;"><div style="font-size: 13px; font-weight: 700; color: #eef4ff;">Youth Camp event</div><div style="font-size: 11px; color: #93a6c4;">Submitted by Mika</div></div><span style="font-size: 11px; font-weight: 700; color: #5b9bff;">Review</span></div>
+                <div style="display: flex; align-items: center; gap: 11px; padding: 10px 0;"><span style="width: 34px; height: 34px; border-radius: 9px; background: #1f331a; color: #b8ff4c; display: flex; align-items: center; justify-content: center;"><i class="ph-fill ph-users-three"></i></span><div style="flex: 1;"><div style="font-size: 13px; font-weight: 700; color: #eef4ff;">New group: Dads</div><div style="font-size: 11px; color: #93a6c4;">Leader: Paolo R.</div></div><span style="font-size: 11px; font-weight: 700; color: #5b9bff;">Review</span></div>
+              </div>
+              <div style="flex: 1; background: #0d1f38; border: 1px solid #1c3454; border-radius: 18px; padding: 18px;">
+                <div style="font-size: 15.5px; font-weight: 700; color: #eef4ff; margin-bottom: 12px;">This Sunday</div>
+                <div style="display: flex; align-items: center; gap: 11px; padding: 8px 0;"><i class="ph-fill ph-microphone-stage" style="color: #4cc9ff; font-size: 18px;"></i><span style="font-size: 13px; color: #c3d4ee;">Sermon scheduled · <b style="color:#eef4ff;">Made for More</b></span></div>
+                <div style="display: flex; align-items: center; gap: 11px; padding: 8px 0;"><i class="ph-fill ph-check-circle" style="color: #b8ff4c; font-size: 18px;"></i><span style="font-size: 13px; color: #c3d4ee;">Volunteers rostered · <b style="color:#eef4ff;">18 / 20</b></span></div>
+                <div style="display: flex; align-items: center; gap: 11px; padding: 8px 0;"><i class="ph-fill ph-broadcast" style="color: #5b9bff; font-size: 18px;"></i><span style="font-size: 13px; color: #c3d4ee;">Livestream · <b style="color:#eef4ff;">ready</b></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+</body>
+</html>

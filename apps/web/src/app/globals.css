@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Space Grotesk ("Afterglow" handoff) loaded via next/font in the root
+     layout; system stack is the fallback when the variable is absent. */
+  --font-sans: var(--font-space-grotesk, ui-sans-serif), ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* "Afterglow" palette. Dark is the brand default (applied when the html
+   element carries .dark — set before paint by the inline theme script in
+   the root layout). :root is the light variant, harmonized to the same
+   royal-blue accent + lime highlight. Source: design_handoff_church. */
+:root {
+  --background: #f5f7fb;
+  --foreground: #0d1f38;
+  --card: #ffffff;
+  --card-foreground: #0d1f38;
+  --popover: #ffffff;
+  --popover-foreground: #0d1f38;
+  --primary: #0060c4;
+  --primary-foreground: #ffffff;
+  --secondary: #e7eefb;
+  --secondary-foreground: #0d1f38;
+  --muted: #eef2f9;
+  --muted-foreground: #5f7799;
+  --accent: #e7eefb;
+  --accent-foreground: #0d1f38;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #dbe3f0;
+  --input: #dbe3f0;
+  --ring: #0060c4;
+  --chart-1: #0060c4;
+  --chart-2: #6aa80f;
+  --chart-3: #3b82f6;
+  --chart-4: #2a8fe6;
+  --chart-5: #4cc9ff;
+  --radius: 0.75rem;
+  --sidebar: #eef3fb;
+  --sidebar-foreground: #35507a;
+  --sidebar-primary: #0060c4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e7eefb;
+  --sidebar-accent-foreground: #0d1f38;
+  --sidebar-border: #dbe3f0;
+  --sidebar-ring: #0060c4;
+}
+
+.dark {
+  --background: #071426;
+  --foreground: #eef4ff;
+  --card: #0d1f38;
+  --card-foreground: #eef4ff;
+  --popover: #0d1f38;
+  --popover-foreground: #eef4ff;
+  --primary: #0060c4;
+  --primary-foreground: #eef4ff;
+  --secondary: #12335c;
+  --secondary-foreground: #c3d4ee;
+  --muted: #0a1a30;
+  --muted-foreground: #93a6c4;
+  --accent: #12335c;
+  --accent-foreground: #eef4ff;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #1c3454;
+  --input: #1c3454;
+  --ring: #5b9bff;
+  --chart-1: #4cc9ff;
+  --chart-2: #b8ff4c;
+  --chart-3: #3b82f6;
+  --chart-4: #5b9bff;
+  --chart-5: #2a8fe6;
+  --sidebar: #050f1e;
+  --sidebar-foreground: #c3d4ee;
+  --sidebar-primary: #0060c4;
+  --sidebar-primary-foreground: #eef4ff;
+  --sidebar-accent: #12335c;
+  --sidebar-accent-foreground: #eef4ff;
+  --sidebar-border: #14263f;
+  --sidebar-ring: #5b9bff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Print safety: the app runs a dark theme, but printed documents
+   (giving statements) must stay black-on-white or they vanish on paper.
+   Force a light surface for anything not explicitly hidden from print. */
+@media print {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --muted-foreground: #444444;
+    --border: #cccccc;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

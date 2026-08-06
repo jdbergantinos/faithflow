@@ -1,0 +1,16 @@
+{
+  "name": "faithflow",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @faithflow/web",
+    "build": "npm run build -w @faithflow/web",
+    "lint": "npm run lint -w @faithflow/web",
+    "test": "npm run test -w @faithflow/core -w @faithflow/db --if-present",
+    "db:types": "npx supabase gen types typescript --project-id $SUPABASE_PROJECT_ID --schema public > packages/db/src/database.types.ts"
+  }
+}
