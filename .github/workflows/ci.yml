@@ -28,5 +28,8 @@ jobs:
       - name: Typecheck and lint
         run: npm run lint
 
+      # NOTE: @faithflow/db (RLS isolation) is NOT run here - it needs a
+      # separate Supabase test project. Green here does not mean isolation
+      # is verified. See CLAUDE.md 'Known gap'.
       - name: Unit tests (domain logic)
         run: npm run test -w @faithflow/core

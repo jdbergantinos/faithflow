@@ -112,3 +112,25 @@ Run from the repo root (npm workspaces). **Environment gotchas on this machine:*
 - **UI strings**: every user-facing string goes in `apps/web/src/lib/i18n/index.ts` (`t.*`) — never hardcode copy in components (locked decision 3).
 - **Auth/route guards**: `requireUser` / `requireChurch` / `requireRole` in `apps/web/src/lib/auth.ts`; `requireChurch` redirects to `/onboarding` when the user has no active membership.
 - `packages/db/src/database.types.ts` is hand-authored until a live project exists; regenerate via Supabase type-gen after applying migrations and keep the RPC `Functions` entries.
+
+## Known gap: RLS isolation tests have never run
+
+`packages/db/tests/rls-isolation.test.ts` skips silently when SUPABASE_URL,
+SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are absent. CI runs
+`@faithflow/core` only (29 unit tests). A green CI badge does NOT mean tenant
+isolation is verified. It has never been verified.
+
+Blocked on: a dedicated Supabase test project. Free-tier slot deliberately
+reserved for deployment work instead. Decided 2026-08-06.
+
+LAUNCH BLOCKER - protocol S17 lists unverified tenant isolation as a production
+stop condition. Before onboarding any real congregation:
+
+1. Create a separate `faithflow-test` Supabase project (never the production one).
+2. Port the `tests/db-guard.ts` pattern from FreshOps so the suite refuses to run
+   when the test URL resolves to the same project as the app.
+3. Add SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY as GitHub
+   secrets.
+4. Extend `.github/workflows/ci.yml` with a job running `-w @faithflow/db`.
+5. Confirm the suite actually RUNS - a skipped suite reporting success is the
+   failure mode this note exists to prevent.
